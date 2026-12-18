@@ -9,9 +9,12 @@ Entry for the make.fun bounty
 the funniest one-line text message a grandma would send, in at most
 120 characters.
 
-The winning line was picked from 16 internally competing variants
-(see `variants.md`), each a different scene and mechanism, counted in
-both UTF-8 bytes and characters against the gate.
+This v3 entry uses a fresh mechanism — grandma joins a dating app under
+the username `Hot4Bingo82`, and one of the three men who write to her is
+Uncle Ray, which Aunt Linda must never learn. It was picked from 20
+internally competing variants (see `variants.md`), each a different scene
+and mechanism, counted in both UTF-8 bytes and characters against the
+gate: the winning line is 107 characters / 107 bytes.
 
 ## Run
 

@@ -1,4 +1,4 @@
-"""Grandma's Funniest One-Liner (make.fun entry, v2).
+"""Grandma's Funniest One-Liner (make.fun entry, v3).
 
 Writes the one-line text message to ``entry.txt`` in the output
 directory (``$MAKEFUN_OUTPUT_DIR``, default ``/output``) and prints
@@ -9,8 +9,8 @@ import os
 from pathlib import Path
 
 ENTRY = (
-    "DELETE THIS, sweetheart: I ate the last meatball and blamed "
-    "your grandfather. He has an alibi, he's dead."
+    "SWEETHEART, I joined Tinder as Hot4Bingo82. Three men wrote. "
+    "One is your Uncle Ray. Do NOT tell Aunt Linda."
 )
 
 
