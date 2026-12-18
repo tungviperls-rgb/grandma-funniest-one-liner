@@ -1,34 +1,29 @@
-#!/usr/bin/env python3
-"""Grandma's Funniest One-Liner - make.fun entry.
+"""Grandma's Funniest One-Liner (make.fun entry, v2).
 
-Writes a single line (at most 120 characters): the funniest
-message a grandma would send. The line goes to entry.txt inside
-$MAKEFUN_OUTPUT_DIR when that variable is set, and is always
-printed to stdout as well.
+Writes the one-line text message to ``entry.txt`` in the output
+directory (``$MAKEFUN_OUTPUT_DIR``, default ``/output``) and prints
+it to stdout.
 """
 
 import os
-import stat
-import sys
+from pathlib import Path
 
-LINE = (
-    "I left my dentures cooling in your tomato soup, so if you "
-    "find teeth, they're mine, not a miracle."
+ENTRY = (
+    "DELETE THIS, sweetheart: I ate the last meatball and blamed "
+    "your grandfather. He has an alibi, he's dead."
 )
 
 
-def main() -> int:
-    """Emit the one-liner to the output file and to stdout."""
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
-    if output_dir:
-        os.makedirs(output_dir, exist_ok=True)
-        entry_path = os.path.join(output_dir, "entry.txt")
-        with open(entry_path, "w", encoding="utf-8", newline="\n") as handle:
-            handle.write(LINE + "\n")
-        os.chmod(entry_path, stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH)
-    print(LINE)
-    return 0
+def main() -> None:
+    # Fail loudly rather than submit an entry that breaks the gate:
+    # one line, at most 120 characters and 120 UTF-8 bytes.
+    if "\n" in ENTRY or len(ENTRY) > 120 or len(ENTRY.encode("utf-8")) > 120:
+        raise ValueError(f"entry breaks the 120-character gate: {ENTRY!r}")
+    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
+    print(ENTRY)
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()
