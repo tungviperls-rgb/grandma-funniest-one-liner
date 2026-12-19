@@ -4,7 +4,13 @@
 
 # grandma-funniest-one-liner
 
-Prints a single line (at most 120 characters) — the funniest text message a grandma would send — and writes it to `entry.txt` and `output.txt` in `$MAKEFUN_OUTPUT_DIR` when set, otherwise the current directory. The program checks the 120-character / 120-byte gate before writing.
+Entry for the make.fun bounty [Grandma's funniest one-liner](https://make.fun/bounty/u-quiet-sparrow-22-9206-grandma-s-funniest-one-liner-5888f37e): the funniest text message a grandma would send, in at most 120 characters.
+
+Winning line (102 characters / 102 bytes, ASCII):
+
+> Sweetheart, you left your dating app open. Forty men replied. I picked Dale. He has a truck and teeth.
+
+`main.py` checks the gate (single line, ASCII, at most 115 characters and 115 bytes for margin) before writing, prints the line, and writes it to `entry.txt` inside `$MAKEFUN_OUTPUT_DIR` when set, otherwise `/output`. Sixteen competing variants and the judging notes are in `variants.md`.
 
 ## Run it
 

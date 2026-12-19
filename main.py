@@ -1,47 +1,46 @@
 #!/usr/bin/env python3
-"""Grandma's Funniest One-Liner — make.fun entry v4.
+"""Grandma's funniest one-liner text message (make.fun entry, v5).
 
-Prints the winning one-liner and writes it to entry.txt and output.txt
-in $MAKEFUN_OUTPUT_DIR when set, otherwise the current directory.
-Gate: at most 120 characters and at most 120 UTF-8 bytes.
+Prints one line of at most 120 characters and writes it to entry.txt
+inside $MAKEFUN_OUTPUT_DIR when set, otherwise /output.
 """
 
 import os
-import sys
+from pathlib import Path
 
-LINE = (
-    "Sweetheart, I traded Grandpa's cemetery plot. "
-    "He can spend eternity by his first wife. She started it."
+ENTRY = (
+    "Sweetheart, you left your dating app open. Forty men replied. "
+    "I picked Dale. He has a truck and teeth."
 )
-MAX_CHARS = 120
-MAX_BYTES = 120
+
+# Competition gate is 120; keep a safety margin at 115 for both
+# characters and bytes, ASCII only.
+MAX_CHARS = 115
+MAX_BYTES = 115
 
 
-def check_gate(line):
-    chars = len(line)
-    byte_count = len(line.encode("utf-8"))
-    if chars > MAX_CHARS:
-        raise ValueError(f"line is {chars} characters, over the {MAX_CHARS} gate")
-    if byte_count > MAX_BYTES:
-        raise ValueError(f"line is {byte_count} bytes, over the {MAX_BYTES} gate")
-    if "\n" in line:
+def check_gate(text: str) -> None:
+    if "\n" in text or "\r" in text:
         raise ValueError("entry must be a single line")
-    if line != line.strip() or not line:
-        raise ValueError("entry must be non-empty with no surrounding whitespace")
-    return chars, byte_count
+    if text != text.strip():
+        raise ValueError("entry must not have leading/trailing whitespace")
+    if not text.isascii():
+        raise ValueError("entry must be ASCII only")
+    if len(text) > MAX_CHARS:
+        raise ValueError(f"entry is {len(text)} chars, over {MAX_CHARS}")
+    if len(text.encode("ascii")) > MAX_BYTES:
+        raise ValueError(f"entry is {len(text.encode('ascii'))} bytes, over {MAX_BYTES}")
 
 
-def main():
-    chars, byte_count = check_gate(LINE)
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or os.getcwd()
-    os.makedirs(out_dir, exist_ok=True)
-    for name in ("entry.txt", "output.txt"):
-        with open(os.path.join(out_dir, name), "w", encoding="utf-8") as fh:
-            fh.write(LINE + "\n")
-    print(LINE)
-    print(f"({chars} chars / {byte_count} bytes, gate {MAX_CHARS})", file=sys.stderr)
-    return 0
+def main() -> None:
+    check_gate(ENTRY)
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    # Pin encoding and newline so the byte count is identical on every
+    # platform (no locale encoding, no CRLF translation).
+    (out_dir / "entry.txt").write_text(ENTRY + "\n", encoding="ascii", newline="\n")
+    print(ENTRY)
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()
