@@ -1,86 +1,49 @@
-# Grandma's Funniest One-Liner — v3 variants
+# Grandma's Funniest One-Liner — v4 variants
 
-Gate: one line, at most 120 characters. Every variant below was counted in
-both characters and UTF-8 bytes (all are plain ASCII, so the counts match)
-and kept at 82–115 with at least 5 characters of margin under the gate.
+Gate: at most 120 characters AND 120 UTF-8 bytes. All variants below are pure ASCII,
+so byte count equals character count. Aim 85–112 with at least 5 margin.
 
-v3 deliberately avoids both earlier mechanisms: no dentures-in-soup (v1)
-and no secret-food-theft blaming a dead grandfather (v2). Each variant is a
-different scene and mechanism, in a grandma's real texting voice (caps for
-emphasis, pet names, blunt instructions), with a specific name, number, or
-piece of evidence and a short reversing twist at the end.
+1. (102 chars / 102 bytes) Sweetheart, you're back in the will. Your cousin brought store-bought pie to Easter. I have standards.
+2. (109 chars / 109 bytes) Put Mrs. Kowalski on the prayer chain, sweetheart, she fell for the mailman again. Details at bingo, 7 sharp.
+3. (102 chars / 102 bytes) Sweetheart, I traded Grandpa's cemetery plot. He can spend eternity by his first wife. She started it.
+4. (99 chars / 99 bytes) DO NOT sit in my bingo chair, sweetheart, I licked the armrest in 2019 and the whole hall knows it.
+5. (114 chars / 114 bytes) Sweetheart, the bridge club voted. You're hosting Christmas now, Carol's casserole put three of us in urgent care.
+6. (107 chars / 107 bytes) I hid $40 in the big-print romance novel, sweetheart. If I die, check chapter 12, the duke finally behaves.
+7. (107 chars / 107 bytes) Sweetheart, my hearing aid caught Pastor Jim rehearsing. Sunday's sermon is about YOU. Wear the blue dress.
+8. (108 chars / 108 bytes) The senior center dance is Friday, sweetheart. I told Harold my walker is just for looks. Pray for his toes.
+9. (105 chars / 105 bytes) Sweetheart, I beat the Hendersons to the good parking spot. Forty years of church paid off, God provides.
+10. (105 chars / 105 bytes) Your zucchini is on my porch again, sweetheart. That's the third one. I'm calling it a hostage situation.
+11. (103 chars / 103 bytes) Sweetheart, I regifted Aunt Carol's fruitcake to Carol. She said thank you. We've done this since 1987.
+12. (99 chars / 99 bytes) I put the good cookies in the prune jar, sweetheart. Nobody under 70 has ever opened it on purpose.
+13. (99 chars / 99 bytes) Sweetheart, the pharmacy gave me a pill box with days on it. Now I know what day it is. Terrifying.
+14. (113 chars / 113 bytes) Tell your brother the will is a raffle now, sweetheart. Visits are tickets. He's currently losing to the mailman.
+15. (104 chars / 104 bytes) Sweetheart, I renewed my license. The examiner loved my cookies. The stop sign on Elm sends its regards.
+16. (114 chars / 114 bytes) The garden club disqualified my tomatoes, sweetheart. Apparently whispering threats to them counts as performance.
+17. (97 chars / 97 bytes) Sweetheart, I saved you a seat at church. Front row. Pastor Jim can see your soul and your phone.
+18. (114 chars / 114 bytes) My knitting circle meets at 2, sweetheart. We finished the blanket and three marriages. Bring snacks, stay single.
+19. (102 chars / 102 bytes) Sweetheart, Harold asked for my number at shuffleboard. I gave him the library's. Let him work for it.
+20. (103 chars / 103 bytes) I won $12 at bingo, sweetheart. I'm not saying Carol cheats, but her lucky troll has a criminal record.
+21. (105 chars / 105 bytes) Sweetheart, the thermostat war is over. Grandpa's in a sweater, I'm in charge, winter has been cancelled.
+22. (102 chars / 102 bytes) DO NOT throw out the butter tubs, sweetheart. That's not trash, that's my filing system and my legacy.
+23. (108 chars / 108 bytes) Sweetheart, I told the hair salon everything. By Thursday the whole town will know, and I never said a word.
+24. (105 chars / 105 bytes) The estate sale is Saturday, sweetheart. I'm selling Grandpa's tools and keeping the ones he hid from me.
 
-## Winner
+## Judging
 
-**SWEETHEART, I joined Tinder as Hot4Bingo82. Three men wrote. One is your Uncle Ray. Do NOT tell Aunt Linda.**
-(107 characters / 107 bytes)
+Criteria: sounds like a real grandma texting, joke lands in one read, her voice
+(sweetheart, church/bingo/family specifics), freshness versus the crowd defaults
+(dentures, delete-this, butt dial, emoji confusion, tech-support grandson, soup-pushing)
+and versus v1–v3 (dentures in soup, DELETE THIS meatball, Tinder Hot4Bingo82).
 
-Why it wins: a completely new mechanism versus v1/v2 — grandma on a dating
-app. The username `Hot4Bingo82` is specific evidence (name + number + her
-attempt at texting slang), "Three men wrote" sets a small scene, and the
-twist lands in two short beats: one suitor is Uncle Ray, so Aunt Linda must
-never know. It reads like a real grandma text (caps SWEETHEART / NOT) and
-the joke lands on one read with no setup to decode.
+Strong runners-up: #1 (will restored over store-bought pie — pure grandma standards,
+very clean), #2 (prayer chain as gossip wire, named Mrs. Kowalski + 7 sharp), #14
+(will as raffle, visits are tickets), #11 (fruitcake loop since 1987).
 
-## Runners-up and rejected variants
+Winner: #3 — "Sweetheart, I traded Grandpa's cemetery plot. He can spend eternity by
+his first wife. She started it." (102 chars / 102 bytes, 18 margin under the gate.)
 
-1. "Honey, I won $40 at bingo and hid it in my bra. If I die tonight, check there first, not the cookie jar." (104/104)
-   Strong grandma voice and specific $40, but the death-instruction twist is
-   closer in tone to v2's morbid punchline; kept as first reserve.
-2. "Honey, I liked my own obituary photo on Facebook. 214 people saw it. I look thin, so I'm leaving it up." (103/103)
-   Fresh vanity mechanism with a specific 214, but "obituary photo" needs a
-   beat of decoding; slightly slower than the winner.
-3. "I told the scammer my password is 'wrongpassword' so if I forget, the computer tells me. He hung up. Rude." (106/106)
-   Clever tech reversal, but it is a known joke shape and the grandma voice
-   is thinner — no pet name, no family stakes.
-4. "CALL ME. Father Mike loved my casserole and asked for the recipe. I gave him your number. You're single." (104/104)
-   Good matchmaking twist and named priest; rejected because the casserole
-   scene is a familiar grandma trope next to the dating-app surprise.
-5. "I asked Alexa to call 911. She played Elvis instead. If I'm gone by Tuesday, blame Jeff Bezos and the music." (108/108)
-   Specific and dark, but the Bezos blame dilutes the final beat; two jokes
-   compete instead of one reversing closer.
-6. "Your cousin posted a baby photo. I wrote 'Congratulations, whose is it?' She says hers. Since WHEN, honey?" (106/106)
-   Nice gossip voice, but the twist is only surprise, not a reversal with
-   consequences.
-7. "Honey, the doctor said walk 10,000 steps. I drove to the mall and counted the parking lot. Close enough." (104/104)
-   Clear number and scene; rejected as a gentle chuckle rather than a
-   scandal-grade punchline.
-8. "I put a 'Do Not Resuscitate' sticker on the fruitcake. Your Aunt Carol still served it at Christmas dinner." (107/107)
-   Specific Aunt Carol, but fruitcake jokes are well-worn and the closer
-   does not reverse anything.
-9. "SWEETIE the GPS said 'recalculating' 14 times. I told her if she knew so much, she could drive to bingo." (104/104)
-   Good caps voice and a counted 14; rejected because arguing with the GPS
-   is a common setup.
-10. "I knitted your boyfriend a sweater with his name on it. If he leaves, he leaves wearing evidence. Love, Grandma" (111/111)
-    "Wearing evidence" is a strong closer, but knitting is the most expected
-    grandma prop in the field.
-11. "Honey, I changed my Wi-Fi name to 'FBI Van 3'. The neighbors stopped parking in my driveway within an hour." (107/107)
-    Specific and visual; rejected because the prank reads younger than
-    grandma and has no family stakes.
-12. "I told bingo I was 79, not 84. Won $25 and a date with Harold. Harold thinks he's dating a younger woman." (105/105)
-    Two numbers and a named Harold; close, but age-lying at bingo is a softer
-    version of the winner's dating mechanism.
-13. "CALL YOUR MOTHER. She put raisins in the potato salad again and called it 'a twist.' The twist is betrayal." (107/107)
-    Strong caps opener; rejected because it is food-adjacent like v1/v2 and
-    the betrayal line is a quip, not a scene reversal.
-14. "I asked Siri for a handsome man nearby. She showed me the pharmacy. Fine, Harold picks up my prescriptions." (107/107)
-    Sweet Harold beat, but it needs the reader to connect pharmacy to Harold;
-    slower than the winner.
-15. "Honey, I left my hearing aids at church. Now I can finally hear Father Mike, and frankly, he owes me money." (107/107)
-    Hearing-aid mechanism is fresh, but the money claim arrives without
-    evidence, so the twist feels arbitrary.
-16. "I joined the gym at 84. The trainer asked my goal. I said 'outlive Carol.' He wrote it down like it was normal." (111/111)
-    "Outlive Carol" is a great spite beat; rejected because the final clause
-    explains the joke instead of ending on the reversal.
-17. "SWEETHEART, I texted the family group chat 'he's cute' about the plumber. Your grandfather replied 'thank you.'" (111/111)
-    Group-chat accident is very grandma-text, but grandfather appearing again
-    echoes v2's grandfather mechanism.
-18. "I hid the good scissors from your mother in 1998. She still buys new ones. This is my longest-running victory." (110/110)
-    Specific year and a proud closer; rejected as nostalgic rather than
-    laugh-out-loud on one read.
-19. "Honey, my Fitbit says I slept 9 hours. I was at the casino. Even my watch is covering for me now, bless it." (107/107)
-    Casino alibi with a number; rejected because "covering for me" softens
-    into cute instead of scandalous.
-
-Total: 20 variants (1 winner + 19 alternatives), each a different scene and
-mechanism, all inside the 120-character gate with margin.
+Why: a genuinely new scene (cemetery-plot trading) none of v1–v3 or the crowd
+defaults use; one scene, one twist, and the closer "She started it" reverses the
+whole thing — a decades-old grudge delivered like a playground verdict, which is
+exactly how a grandma texts family news. "Sweetheart" up front, plain declarative
+sentences, no tech joke needed. Lands in one read and stays funny on the second.

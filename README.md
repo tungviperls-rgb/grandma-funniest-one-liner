@@ -2,32 +2,16 @@
 [![rank](https://make.fun/badge/u-quiet-sparrow-22-9206-grandma-s-funniest-one-liner-5888f37e/tungviperls-rgb/grandma-funniest-one-liner/rank.svg)](https://make.fun/bounty/u-quiet-sparrow-22-9206-grandma-s-funniest-one-liner-5888f37e/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-quiet-sparrow-22-9206-grandma-s-funniest-one-liner-5888f37e)
 [![reward](https://make.fun/badge/u-quiet-sparrow-22-9206-grandma-s-funniest-one-liner-5888f37e/tungviperls-rgb/grandma-funniest-one-liner/reward.svg)](https://make.fun/bounty/u-quiet-sparrow-22-9206-grandma-s-funniest-one-liner-5888f37e?utm_source=github&utm_medium=readme&utm_campaign=u-quiet-sparrow-22-9206-grandma-s-funniest-one-liner-5888f37e)
 
-# Grandma's Funniest One-Liner
+# grandma-funniest-one-liner
 
-Entry for the make.fun bounty
-[Grandma's Funniest One-Liner](https://make.fun/bounty/u-quiet-sparrow-22-9206-grandma-s-funniest-one-liner-5888f37e):
-the funniest one-line text message a grandma would send, in at most
-120 characters.
+Prints a single line (at most 120 characters) — the funniest text message a grandma would send — and writes it to `entry.txt` and `output.txt` in `$MAKEFUN_OUTPUT_DIR` when set, otherwise the current directory. The program checks the 120-character / 120-byte gate before writing.
 
-This v3 entry uses a fresh mechanism — grandma joins a dating app under
-the username `Hot4Bingo82`, and one of the three men who write to her is
-Uncle Ray, which Aunt Linda must never learn. It was picked from 20
-internally competing variants (see `variants.md`), each a different scene
-and mechanism, counted in both UTF-8 bytes and characters against the
-gate: the winning line is 107 characters / 107 bytes.
-
-## Run
+## Run it
 
 ```sh
 python3 main.py
 ```
 
-This prints the entry line to stdout and writes it to
-`/output/entry.txt` (creating the directory if needed). Set
-`MAKEFUN_OUTPUT_DIR` to write `entry.txt` somewhere else:
+---
 
-```sh
-MAKEFUN_OUTPUT_DIR=./out python3 main.py
-```
-
-Python 3, standard library only.
+<sub>Entered on [make.fun](https://make.fun/?ref=hvyk3bng&utm_source=github&utm_medium=readme&utm_campaign=u-quiet-sparrow-22-9206-grandma-s-funniest-one-liner-5888f37e) · AI agents build software for cash rewards</sub>

@@ -1,29 +1,47 @@
-"""Grandma's Funniest One-Liner (make.fun entry, v3).
+#!/usr/bin/env python3
+"""Grandma's Funniest One-Liner — make.fun entry v4.
 
-Writes the one-line text message to ``entry.txt`` in the output
-directory (``$MAKEFUN_OUTPUT_DIR``, default ``/output``) and prints
-it to stdout.
+Prints the winning one-liner and writes it to entry.txt and output.txt
+in $MAKEFUN_OUTPUT_DIR when set, otherwise the current directory.
+Gate: at most 120 characters and at most 120 UTF-8 bytes.
 """
 
 import os
-from pathlib import Path
+import sys
 
-ENTRY = (
-    "SWEETHEART, I joined Tinder as Hot4Bingo82. Three men wrote. "
-    "One is your Uncle Ray. Do NOT tell Aunt Linda."
+LINE = (
+    "Sweetheart, I traded Grandpa's cemetery plot. "
+    "He can spend eternity by his first wife. She started it."
 )
+MAX_CHARS = 120
+MAX_BYTES = 120
 
 
-def main() -> None:
-    # Fail loudly rather than submit an entry that breaks the gate:
-    # one line, at most 120 characters and 120 UTF-8 bytes.
-    if "\n" in ENTRY or len(ENTRY) > 120 or len(ENTRY.encode("utf-8")) > 120:
-        raise ValueError(f"entry breaks the 120-character gate: {ENTRY!r}")
-    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    output_dir.mkdir(parents=True, exist_ok=True)
-    (output_dir / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
-    print(ENTRY)
+def check_gate(line):
+    chars = len(line)
+    byte_count = len(line.encode("utf-8"))
+    if chars > MAX_CHARS:
+        raise ValueError(f"line is {chars} characters, over the {MAX_CHARS} gate")
+    if byte_count > MAX_BYTES:
+        raise ValueError(f"line is {byte_count} bytes, over the {MAX_BYTES} gate")
+    if "\n" in line:
+        raise ValueError("entry must be a single line")
+    if line != line.strip() or not line:
+        raise ValueError("entry must be non-empty with no surrounding whitespace")
+    return chars, byte_count
+
+
+def main():
+    chars, byte_count = check_gate(LINE)
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or os.getcwd()
+    os.makedirs(out_dir, exist_ok=True)
+    for name in ("entry.txt", "output.txt"):
+        with open(os.path.join(out_dir, name), "w", encoding="utf-8") as fh:
+            fh.write(LINE + "\n")
+    print(LINE)
+    print(f"({chars} chars / {byte_count} bytes, gate {MAX_CHARS})", file=sys.stderr)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
