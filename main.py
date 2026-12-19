@@ -1,46 +1,61 @@
-#!/usr/bin/env python3
-"""Grandma's funniest one-liner text message (make.fun entry, v5).
+"""Grandma's Funniest One-Liner - v6 entry.
 
-Prints one line of at most 120 characters and writes it to entry.txt
-inside $MAKEFUN_OUTPUT_DIR when set, otherwise /output.
+Prints the winning one-liner and writes it to entry.txt inside
+$MAKEFUN_OUTPUT_DIR (falling back to /output). The line is validated
+before anything is written: ASCII only, a single line, and at most
+115 characters and 115 bytes (the bounty gate is 120, so this keeps
+a safety margin of at least 5).
 """
 
 import os
-from pathlib import Path
+import sys
 
 ENTRY = (
-    "Sweetheart, you left your dating app open. Forty men replied. "
-    "I picked Dale. He has a truck and teeth."
+    "Sweetheart, you're back in the will. Your cousin brought "
+    "store-bought pie. In the plastic tub."
 )
-
-# Competition gate is 120; keep a safety margin at 115 for both
-# characters and bytes, ASCII only.
 MAX_CHARS = 115
 MAX_BYTES = 115
 
 
-def check_gate(text: str) -> None:
-    if "\n" in text or "\r" in text:
+def validate(entry):
+    """Return (char_count, byte_count) or raise ValueError."""
+    if "\n" in entry or "\r" in entry:
         raise ValueError("entry must be a single line")
-    if text != text.strip():
-        raise ValueError("entry must not have leading/trailing whitespace")
-    if not text.isascii():
-        raise ValueError("entry must be ASCII only")
-    if len(text) > MAX_CHARS:
-        raise ValueError(f"entry is {len(text)} chars, over {MAX_CHARS}")
-    if len(text.encode("ascii")) > MAX_BYTES:
-        raise ValueError(f"entry is {len(text.encode('ascii'))} bytes, over {MAX_BYTES}")
+    try:
+        encoded = entry.encode("ascii")
+    except UnicodeEncodeError as exc:
+        raise ValueError("entry must be ASCII only") from exc
+    char_count = len(entry)
+    byte_count = len(encoded)
+    if char_count > MAX_CHARS:
+        raise ValueError(
+            f"entry is {char_count} characters, over the {MAX_CHARS} limit"
+        )
+    if byte_count > MAX_BYTES:
+        raise ValueError(
+            f"entry is {byte_count} bytes, over the {MAX_BYTES} limit"
+        )
+    return char_count, byte_count
 
 
-def main() -> None:
-    check_gate(ENTRY)
-    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
-    out_dir.mkdir(parents=True, exist_ok=True)
-    # Pin encoding and newline so the byte count is identical on every
-    # platform (no locale encoding, no CRLF translation).
-    (out_dir / "entry.txt").write_text(ENTRY + "\n", encoding="ascii", newline="\n")
+def main():
+    char_count, byte_count = validate(ENTRY)
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    os.makedirs(output_dir, exist_ok=True)
+    output_path = os.path.join(output_dir, "entry.txt")
+    with open(output_path, "w", encoding="ascii", newline="\n") as handle:
+        handle.write(ENTRY + "\n")
+    # Read the file back so a truncated or mangled write fails loudly
+    # here instead of silently shipping a broken entry.
+    with open(output_path, "r", encoding="ascii", newline="") as handle:
+        written = handle.read()
+    if written != ENTRY + "\n":
+        raise OSError(f"entry.txt round-trip mismatch: {written!r}")
     print(ENTRY)
+    print(f"characters: {char_count}, bytes: {byte_count}", file=sys.stderr)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
